@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SAT Vocabulary: A New Approach | M2 Education</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@700;800;900&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--primary:#0D9488;--primary-dark:#0F766E;--accent:#D97706;--bg:#F0FDFA;--fg:#134E4A;--card:#fff;--muted:#E8F1F4;--muted-fg:#475569;--border:#99F6E4;--good:#15803D;--good-bg:#DCFCE7;--bad:#DC2626;--bad-bg:#FEE2E2;--radius:18px}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'DM Sans',system-ui,sans-serif;background:linear-gradient(160deg,#F0FDFA,#ECFDF5 55%,#FFFBEB);color:var(--fg);min-height:100vh}
+h1,h2,h3{font-family:'Nunito',sans-serif}
+.wrap{max-width:860px;margin:0 auto;padding:20px 16px 60px}
+header{text-align:center;padding:26px 0 8px}
+.badge{display:inline-block;background:var(--primary);color:#fff;font-weight:700;font-size:13px;padding:5px 14px;border-radius:999px;letter-spacing:.04em}
+header h1{font-size:clamp(26px,5vw,38px);font-weight:900;margin:12px 0 4px;color:var(--primary-dark)}
+header p{color:var(--muted-fg)}
+.card{background:var(--card);border:2px solid var(--border);border-radius:var(--radius);padding:22px;margin-top:18px;box-shadow:0 6px 20px rgba(13,148,136,.08)}
+label{font-weight:700;display:block;margin:12px 0 6px}
+input[type=text]{width:100%;padding:13px 15px;border:2px solid var(--border);border-radius:12px;font-size:16px;font-family:inherit}
+input[type=text]:focus{outline:3px solid rgba(13,148,136,.35);border-color:var(--primary)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px;margin-top:14px}
+.pick{text-align:left;background:var(--card);border:2px solid var(--border);border-radius:14px;padding:16px;cursor:pointer;font-family:inherit;transition:transform .12s,border-color .12s}
+.pick:hover{border-color:var(--primary);transform:translateY(-2px)}
+.pick .t{font-family:'Nunito';font-weight:800;font-size:17px;color:var(--primary-dark)}
+.pick .s{color:var(--muted-fg);font-size:14px;margin-top:3px}
+.pick .n{display:inline-block;margin-top:9px;background:var(--muted);border-radius:999px;padding:2px 11px;font-size:13px;font-weight:700}
+.pick.ex{border-color:#FDE68A}.pick.ex .t{color:#92400E}
+.btn{background:var(--primary);color:#fff;border:none;border-radius:12px;padding:13px 26px;font-size:16px;font-weight:700;font-family:'Nunito';cursor:pointer;min-height:48px}
+.btn:hover{background:var(--primary-dark)}
+.btn.ghost{background:#fff;color:var(--primary-dark);border:2px solid var(--primary)}
+.btn:disabled{opacity:.5;cursor:default}
+.row{display:flex;gap:12px;flex-wrap:wrap;margin-top:18px}
+.progress{height:12px;background:var(--muted);border-radius:999px;overflow:hidden;margin:14px 0 6px}
+.progress>div{height:100%;background:linear-gradient(90deg,var(--primary),#2DD4BF);border-radius:999px;transition:width .3s}
+.meta{display:flex;justify-content:space-between;color:var(--muted-fg);font-size:14px;font-weight:600}
+.qtext{font-size:19px;line-height:1.55;margin:16px 0 6px;white-space:pre-wrap}
+.qword{font-family:'Nunito';font-weight:900;font-size:30px;color:var(--primary-dark)}
+.opt{display:block;width:100%;text-align:left;background:#fff;border:2px solid var(--border);border-radius:13px;padding:14px 16px;margin-top:11px;font-size:16px;font-family:inherit;cursor:pointer;line-height:1.45}
+.opt:hover:not(:disabled){border-color:var(--primary)}
+.opt .k{font-weight:800;color:var(--primary);margin-right:9px}
+.opt.right{background:var(--good-bg);border-color:var(--good)}
+.opt.wrong{background:var(--bad-bg);border-color:var(--bad)}
+.opt:disabled{cursor:default;opacity:.92}
+.feedback{margin-top:16px;border-radius:13px;padding:15px 17px;font-size:16px;line-height:1.5;display:none}
+.feedback.good{display:block;background:var(--good-bg)}
+.feedback.bad{display:block;background:var(--bad-bg)}
+.score{font-family:'Nunito';font-weight:900;font-size:52px;color:var(--primary-dark);text-align:center}
+.center{text-align:center}
+.copyline{background:var(--muted);border-radius:12px;padding:14px;font-weight:700;text-align:center;margin-top:14px;word-break:break-word}
+.review-item{border-top:2px solid var(--muted);padding:13px 0;line-height:1.5}
+.review-item .w{font-weight:800;color:var(--primary-dark)}
+.err{color:var(--bad);font-weight:700;margin-top:10px;display:none}
+footer{text-align:center;color:var(--muted-fg);font-size:14px;margin-top:34px}
+.hidden{display:none}
+@media(max-width:560px){.card{padding:17px}.qword{font-size:25px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <span class="badge">M2 EDUCATION · TEACHER ELISE</span>
+  <h1>SAT Vocabulary: A New Approach</h1>
+  <p>Vocabulary in context + transitions practice</p>
+</header>
+
+<section id="home" class="card">
+  <h2>Start practicing</h2>
+  <label for="name">Your name</label>
+  <input type="text" id="name" autocomplete="name" placeholder="e.g. Emma Li">
+  <label for="cls">Your class</label>
+  <input type="text" id="cls" placeholder="e.g. SAT Saturday">
+  <p class="err" id="err">Please enter your name and class first.</p>
+  <h3 style="margin-top:24px">Chapter word quizzes <span style="color:var(--muted-fg);font-size:14px">(10 words each set)</span></h3>
+  <div class="grid" id="chapters"></div>
+  <h3 style="margin-top:26px">Exercise practice <span style="color:var(--muted-fg);font-size:14px">(original book questions)</span></h3>
+  <div class="grid" id="exercises"></div>
+</section>
+
+<section id="quiz" class="card hidden">
+  <div class="meta"><span id="qTitle"></span><span id="qScore"></span></div>
+  <div class="progress"><div id="bar" style="width:0%"></div></div>
+  <div class="meta"><span id="qCount"></span><span id="qName"></span></div>
+  <div id="qBody"></div>
+  <div id="opts"></div>
+  <div class="feedback" id="fb"></div>
+  <div class="row"><button class="btn hidden" id="nextBtn">Next</button>
+  <button class="btn ghost" id="quitBtn">Back to chapters</button></div>
+</section>
+
+<section id="result" class="card hidden">
+  <h2 class="center" id="rTitle"></h2>
+  <div class="score" id="rScore"></div>
+  <p class="center" id="rMsg"></p>
+  <div class="copyline" id="copyLine"></div>
+  <div class="row" style="justify-content:center">
+    <button class="btn" id="copyBtn">Copy my score</button>
+    <button class="btn ghost" id="againBtn">Practice again</button>
+    <button class="btn ghost" id="homeBtn">Back to chapters</button>
+  </div>
+  <div id="review"></div>
+</section>
+
+<footer>M2 Education · Teacher Elise · Scores are not saved on this page — copy your score line and send it to Teacher Elise.</footer>
+</div>
+<script src="questions1.js"></script>
+<script src="questions2.js"></script>
+<script src="questions3.js"></script>
+<script>const BANK={chapters:BANK_PARTS.flatMap(p=>p.chapters),exercises:BANK_PARTS.flatMap(p=>p.exercises)};</script>
+<script>
+const $=id=>document.getElementById(id);
+const shuffle=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+let session=null;
+
+function buildHome(){
+  const ch=$('chapters');ch.innerHTML='';
+  BANK.chapters.forEach(c=>{
+    const b=document.createElement('button');b.className='pick';
+    b.innerHTML=`<div class="t">Chapter ${c.chapter}</div><div class="s">${c.title}</div><span class="n">${c.words.length} words</span>`;
+    b.onclick=()=>startChapter(c);ch.appendChild(b);
+  });
+  const ex=$('exercises');ex.innerHTML='';
+  BANK.exercises.forEach(s=>{
+    const b=document.createElement('button');b.className='pick ex';
+    b.innerHTML=`<div class="t">${s.section}</div><span class="n">${s.questions.length} questions</span>`;
+    b.onclick=()=>startExercise(s);ex.appendChild(b);
+  });
+}
+function identity(){
+  const name=$('name').value.trim(),cls=$('cls').value.trim();
+  if(!name||!cls){$('err').style.display='block';window.scrollTo({top:0,behavior:'smooth'});return null}
+  $('err').style.display='none';return{name,cls};
+}
+function startChapter(c){
+  const id=identity();if(!id)return;
+  const picked=shuffle(c.words).slice(0,Math.min(10,c.words.length));
+  const qs=picked.map(w=>{
+    const distractors=shuffle(c.words.filter(x=>x.word!==w.word&&x.definition!==w.definition)).slice(0,3).map(x=>x.definition);
+    const options=shuffle([w.definition,...distractors]);
+    return{q:`What does “${w.word}” mean?`,word:w.word,options,answer:options.indexOf(w.definition),explain:`${w.word} — ${w.definition}`};
+  });
+  begin({...id,title:`Chapter ${c.chapter}: ${c.title}`,label:`Chapter ${c.chapter}`,questions:qs});
+}
+function startExercise(s){
+  const id=identity();if(!id)return;
+  const qs=shuffle(s.questions).slice(0,Math.min(10,s.questions.length)).map(q=>({...q,explain:q.explanation||''}));
+  begin({...id,title:s.section,label:s.section,questions:qs});
+}
+function begin(s){
+  session={...s,i:0,score:0,wrong:[]};
+  $('home').classList.add('hidden');$('result').classList.add('hidden');$('quiz').classList.remove('hidden');
+  showQ();window.scrollTo({top:0});
+}
+function showQ(){
+  const s=session,q=s.questions[s.i];
+  $('qTitle').textContent=s.title;
+  $('qName').textContent=`${s.name} · ${s.cls}`;
+  $('qCount').textContent=`Question ${s.i+1} of ${s.questions.length}`;
+  $('qScore').textContent=`Score ${s.score}`;
+  $('bar').style.width=(s.i/s.questions.length*100)+'%';
+  $('fb').className='feedback';$('fb').textContent='';
+  $('nextBtn').classList.add('hidden');
+  $('qBody').innerHTML=q.word?`<div class="qtext">What does this word mean?</div><div class="qword">${q.word}</div>`:`<div class="qtext">${q.q}</div>`;
+  const box=$('opts');box.innerHTML='';
+  q.options.forEach((opt,idx)=>{
+    const b=document.createElement('button');b.className='opt';
+    b.innerHTML=`<span class="k">${'ABCDEF'[idx]}</span>${opt}`;
+    b.onclick=()=>answer(idx,b);box.appendChild(b);
+  });
+}
+function answer(idx,btn){
+  const s=session,q=s.questions[s.i];
+  [...$('opts').children].forEach((b,i)=>{b.disabled=true;if(i===q.answer)b.classList.add('right')});
+  const fb=$('fb');
+  if(idx===q.answer){s.score++;fb.className='feedback good';fb.textContent='Correct! '+(q.explain||'');}
+  else{btn.classList.add('wrong');fb.className='feedback bad';
+    fb.textContent=`Not quite. The correct answer is ${'ABCDEF'[q.answer]}. `+(q.explain||'');
+    s.wrong.push({q:q.word?`${q.word} — ${q.options[q.answer]}`:q.q,yours:q.options[idx],right:q.options[q.answer]});}
+  $('qScore').textContent=`Score ${s.score}`;
+  $('bar').style.width=((s.i+1)/s.questions.length*100)+'%';
+  $('nextBtn').textContent=s.i+1===s.questions.length?'See my score':'Next';
+  $('nextBtn').classList.remove('hidden');$('nextBtn').focus();
+}
+$('nextBtn').onclick=()=>{session.i++;session.i<session.questions.length?showQ():finish()};
+function finish(){
+  const s=session,total=s.questions.length;
+  $('quiz').classList.add('hidden');$('result').classList.remove('hidden');
+  $('rTitle').textContent=s.title;
+  $('rScore').textContent=`${s.score} / ${total}`;
+  $('rMsg').textContent=s.score===total?'Perfect score. Excellent work!':s.score>=total*0.7?'Great job — review the words below.':'Keep practicing — review the words below and try again.';
+  $('copyLine').textContent=`${s.name} ${s.cls} SAT Vocabulary A New Approach ${s.label}: ${s.score}/${total}`;
+  $('review').innerHTML=s.wrong.length?'<h3 style="margin-top:22px">Review your mistakes</h3>'+s.wrong.map(w=>`<div class="review-item"><span class="w">${w.q}</span><br>Your answer: ${w.yours}<br>Correct answer: <b>${w.right}</b></div>`).join(''):'';
+  window.scrollTo({top:0});
+}
+$('copyBtn').onclick=async()=>{try{await navigator.clipboard.writeText($('copyLine').textContent);$('copyBtn').textContent='Copied!'}catch(e){$('copyBtn').textContent='Select and copy above'}};
+$('againBtn').onclick=()=>{const s=session;begin({...s,i:0,score:0,wrong:[],questions:shuffle(s.questions)})};
+function goHome(){$('quiz').classList.add('hidden');$('result').classList.add('hidden');$('home').classList.remove('hidden');window.scrollTo({top:0})}
+$('homeBtn').onclick=goHome;$('quitBtn').onclick=goHome;
+document.addEventListener('keydown',e=>{
+  if($('quiz').classList.contains('hidden'))return;
+  const map={1:0,2:1,3:2,4:3,a:0,b:1,c:2,d:3};
+  const k=e.key.toLowerCase();
+  if(k in map){const b=$('opts').children[map[k]];if(b&&!b.disabled)b.click()}
+  if(e.key==='Enter'&&!$('nextBtn').classList.contains('hidden'))$('nextBtn').click();
+});
+buildHome();
+</script>
+</body>
+</html>

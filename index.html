@@ -102,7 +102,7 @@ footer{text-align:center;color:var(--muted-fg);font-size:14px;margin-top:34px}
   <div id="review"></div>
 </section>
 
-<footer>M2 Education · Teacher Elise · Scores are not saved on this page — copy your score line and send it to Teacher Elise.</footer>
+<footer>M2 Education · Teacher Elise · <a href="teacher.html" style="color:inherit">Teacher</a> · Your score is saved for Teacher Elise — you can also copy your score line and send it to her.</footer>
 </div>
 <script src="questions1.js"></script>
 <script src="questions2.js"></script>
@@ -183,6 +183,14 @@ function answer(idx,btn){
   $('nextBtn').classList.remove('hidden');$('nextBtn').focus();
 }
 $('nextBtn').onclick=()=>{session.i++;session.i<session.questions.length?showQ():finish()};
+let postedSig='';
+function saveScore(lesson,score,total){
+  try{
+    const sig=lesson+'|'+score+'|'+total+'|'+session.name+'|'+Date.now();
+    if(sig===postedSig)return;postedSig=sig;
+    fetch('https://eevflnkhcramoqaxvooo.supabase.co/rest/v1/results',{method:'POST',headers:{'apikey':'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImVldmZsbmtoY3JhbW9xYXh2b29vIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTYzMjA0NzEsImV4cCI6MjExMTg5NjQ3MX0.T5_9D7rtUAmsTPzGbrZ7VSXoavaPHI2YyvEx_VRhzQY','Authorization':'Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImVldmZsbmtoY3JhbW9xYXh2b29vIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTYzMjA0NzEsImV4cCI6MjExMTg5NjQ3MX0.T5_9D7rtUAmsTPzGbrZ7VSXoavaPHI2YyvEx_VRhzQY','Content-Type':'application/json'},body:JSON.stringify({book:'sat-vocabulary-new-approach',lesson:lesson,name:session.name,class:session.cls,score:score,correct_count:score,total_count:total}),keepalive:true}).catch(function(){});
+  }catch(e){}
+}
 function finish(){
   const s=session,total=s.questions.length;
   $('quiz').classList.add('hidden');$('result').classList.remove('hidden');
@@ -190,6 +198,7 @@ function finish(){
   $('rScore').textContent=`${s.score} / ${total}`;
   $('rMsg').textContent=s.score===total?'Perfect score. Excellent work!':s.score>=total*0.7?'Great job — review the words below.':'Keep practicing — review the words below and try again.';
   $('copyLine').textContent=`${s.name} ${s.cls} SAT Vocabulary A New Approach ${s.label}: ${s.score}/${total}`;
+  saveScore('SAT Vocabulary A New Approach \u2014 '+s.label,s.score,total);
   $('review').innerHTML=s.wrong.length?'<h3 style="margin-top:22px">Review your mistakes</h3>'+s.wrong.map(w=>`<div class="review-item"><span class="w">${w.q}</span><br>Your answer: ${w.yours}<br>Correct answer: <b>${w.right}</b></div>`).join(''):'';
   window.scrollTo({top:0});
 }
